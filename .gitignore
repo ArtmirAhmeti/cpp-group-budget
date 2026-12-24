@@ -1,0 +1,5 @@
+﻿*.o
+*.out
+budget_cli
+budget_cli.exe
+.vscode/
