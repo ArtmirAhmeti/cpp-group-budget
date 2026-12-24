@@ -1,4 +1,4 @@
-﻿#include "../include/budget.h"
+#include "../include/budget.h"
 #include <iostream>
 #include <iomanip>
 #include <map>
@@ -54,5 +54,29 @@ void BudgetTracker::printBalances(int memberCount) const {
                   << std::fixed << std::setprecision(2) << paid
                   << " EUR | balanca: "
                   << (diff >= 0 ? "+" : "") << diff << " EUR\n";
+    }
+}
+
+bool BudgetTracker::addExpenseValidated(const std::string& payer, const std::string& title, double amount) {
+    if (payer.empty() || title.empty() || amount <= 0.0) {
+        std::cout << "Gabim: Te dhenat e shpenzimit jane te pavlefshme.\n";
+        return false;
+    }
+    addExpense(payer, title, amount);
+    return true;
+}
+
+void BudgetTracker::printExpensesByPayer(const std::string& payer) const {
+    bool found = false;
+    std::cout << "\n--- Shpenzimet per: " << payer << " ---\n";
+    for (const auto& e : expenses) {
+        if (e.payer == payer) {
+            std::cout << "- " << e.title << " ("
+                      << std::fixed << std::setprecision(2) << e.amount << " EUR)\n";
+            found = true;
+        }
+    }
+    if (!found) {
+        std::cout << "Nuk ka shpenzime te regjistruara per kete person.\n";
     }
 }
