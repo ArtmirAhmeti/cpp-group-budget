@@ -22,3 +22,63 @@ void BudgetTracker::printSummary() const {
     }
     std::cout << "Totali: " << std::fixed << std::setprecision(2) << totalAmount() << " EUR\n";
 }
+<<<<<<< Updated upstream
+=======
+
+double BudgetTracker::averagePerPerson(int memberCount) const {
+    if (memberCount <= 0) {
+        return 0.0;
+    }
+    return totalAmount() / static_cast<double>(memberCount);
+}
+
+void BudgetTracker::printBalances(int memberCount) const {
+    if (memberCount <= 0) {
+        return;
+    }
+
+    std::map<std::string, double> paidByMember;
+    for (const auto& e : expenses) {
+        paidByMember[e.payer] += e.amount;
+    }
+
+    double share = averagePerPerson(memberCount);
+    std::cout << "\n--- Balanca (mesatarja: "
+              << std::fixed << std::setprecision(2)
+              << share << " EUR / person) ---\n";
+
+    for (const auto& entry : paidByMember) {
+        const std::string& person = entry.first;
+        double paid = entry.second;
+        double diff = paid - share;
+        std::cout << "- " << person << ": pagoi "
+                  << std::fixed << std::setprecision(2) << paid
+                  << " EUR | balanca: "
+                  << (diff >= 0 ? "+" : "") << diff << " EUR\n";
+    }
+}
+
+bool BudgetTracker::addExpenseValidated(const std::string& payer, const std::string& title, double amount) {
+    if (payer.empty() || title.empty() || amount <= 0.0) {
+        std::cout << "Gabim: Te dhenat e shpenzimit jane te pavlefshme.\n";
+        return false;
+    }
+    addExpense(payer, title, amount);
+    return true;
+}
+
+void BudgetTracker::printExpensesByPayer(const std::string& payer) const {
+    bool found = false;
+    std::cout << "\n--- Shpenzimet per: " << payer << " ---\n";
+    for (const auto& e : expenses) {
+        if (e.payer == payer) {
+            std::cout << "- " << e.title << " ("
+                      << std::fixed << std::setprecision(2) << e.amount << " EUR)\n";
+            found = true;
+        }
+    }
+    if (!found) {
+        std::cout << "Nuk ka shpenzime te regjistruara per kete person.\n";
+    }
+}
+>>>>>>> Stashed changes
