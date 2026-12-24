@@ -10,5 +10,6 @@ int main() {
     tracker.printExpensesByPayer("Ardit");
     
     tracker.printSummary();
+    tracker.printBalances(4);
     return 0;
 }

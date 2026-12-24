@@ -1,6 +1,7 @@
-﻿#include "../include/budget.h"
+#include "../include/budget.h"
 #include <iostream>
 #include <iomanip>
+#include <map>
 
 void BudgetTracker::addExpense(const std::string& payer, const std::string& title, double amount) {
     expenses.push_back({payer, title, amount});
@@ -22,8 +23,6 @@ void BudgetTracker::printSummary() const {
     }
     std::cout << "Totali: " << std::fixed << std::setprecision(2) << totalAmount() << " EUR\n";
 }
-<<<<<<< Updated upstream
-=======
 
 double BudgetTracker::averagePerPerson(int memberCount) const {
     if (memberCount <= 0) {
@@ -81,4 +80,3 @@ void BudgetTracker::printExpensesByPayer(const std::string& payer) const {
         std::cout << "Nuk ka shpenzime te regjistruara per kete person.\n";
     }
 }
->>>>>>> Stashed changes
