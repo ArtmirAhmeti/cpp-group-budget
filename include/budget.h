@@ -20,4 +20,5 @@ public:
         void printBalances(int memberCount) const;
         bool addExpenseValidated(const std::string& payer, const std::string& title, double amount);
         void printExpensesByPayer(const std::string& payer) const;
+        bool exportToCsv(const std::string& filename) const;
 };
