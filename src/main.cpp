@@ -11,5 +11,12 @@ int main() {
     
     tracker.printSummary();
     tracker.printBalances(4);
+
+    if (tracker.exportToCsv("expenses.csv")) {
+    std::cout << "Eksporti ne expenses.csv u krye me sukses.\n";
+} else {
+    std::cout << "Gabim gjate eksportimit ne expenses.csv.\n";
+}
+
     return 0;
 }

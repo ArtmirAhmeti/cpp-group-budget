@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <map>
+#include <fstream>
 
 void BudgetTracker::addExpense(const std::string& payer, const std::string& title, double amount) {
     expenses.push_back({payer, title, amount});
@@ -79,4 +80,19 @@ void BudgetTracker::printExpensesByPayer(const std::string& payer) const {
     if (!found) {
         std::cout << "Nuk ka shpenzime te regjistruara per kete person.\n";
     }
+}
+
+bool BudgetTracker::exportToCsv(const std::string& filename) const {
+    std::ofstream out(filename);
+    if (!out.is_open()) {
+        return false;
+    }
+
+    out << "payer,title,amount\n";
+    for (const auto& e : expenses) {
+        out << e.payer << "," << e.title << ","
+            << std::fixed << std::setprecision(2) << e.amount << "\n";
+    }
+
+    return true;
 }
